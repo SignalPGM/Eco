@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>EcoGlossary | Yashil terminlar lug‘ati</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #EAF5E4 0%, #F4FCF0 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1C2E1A;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* 🌿 tabiiy nuqtali fon (barglar izi) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#A8D5A0 1.2px, transparent 1.2px);
+            background-size: 36px 36px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========= HEADER ========= */
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            padding: 0.5rem 0 1rem;
+        }
+
+        .leaf-icon {
+            font-size: 3.2rem;
+            display: inline-block;
+            animation: leafFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 6px 12px rgba(50, 80, 30, 0.2));
+        }
+
+        @keyframes leafFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 3.4rem);
+            font-weight: 650;
+            letter-spacing: -0.02em;
+            background: linear-gradient(125deg, #2A6B2E, #5F9E4E, #3F8235);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0 0.25rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .hero p {
+            font-size: clamp(0.9rem, 4vw, 1.15rem);
+            color: #446B3A;
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 470;
+            background: rgba(235, 245, 220, 0.7);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+        }
+
+        .hero::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(90deg, #8DC26F, #3E8E41);
+            margin: 1rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* ========= SEARCH + CONTROLS (mukammal moslashuvchan) ========= */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 248, 0.88);
+            backdrop-filter: blur(12px);
+            padding: 0.7rem 1.5rem;
+            border-radius: 80px;
+            box-shadow: 0 8px 22px rgba(40, 70, 30, 0.08), 0 1px 3px rgba(0,0,0,0.02);
+            border: 1px solid rgba(100, 140, 75, 0.3);
+        }
+
+        .search-box {
+            flex: 2;
+            min-width: 180px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #FFFFFFF2;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #CAE3BD;
+            transition: all 0.25s;
+        }
+
+        .search-box:focus-within {
+            border-color: #3E9B44;
+            box-shadow: 0 0 0 3px rgba(62, 155, 68, 0.2);
+            background: white;
+        }
+
+        .search-box span {
+            font-size: 1.25rem;
+            opacity: 0.75;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 0.75rem 0;
+            font-size: 0.95rem;
+            width: 100%;
+            outline: none;
+            font-weight: 460;
+            color: #1E3A1C;
+        }
+
+        .search-box input::placeholder {
+            color: #96B687;
+            font-weight: 400;
+        }
+
+        .counter-info {
+            background: #E2F0D9;
+            padding: 0.45rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 560;
+            color: #2A5E2A;
+            white-space: nowrap;
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 0 0 1px #F5FFF0, 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        /* ========= GLOSSARY GRID (perfect responsive) ========= */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.6rem;
+        }
+
+        /* 🌱 karta — tabiiy, yumshoq, eko-vibe */
+        .term-card {
+            background: rgba(255, 255, 250, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            padding: 1.4rem 1.5rem 1.5rem 1.5rem;
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+            border: 1px solid #E2F0DC;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* yashil yorug' aksent hover */
+        .term-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #7EBF5E, #B2E09C);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .term-card:hover::before {
+            opacity: 1;
+        }
+
+        .term-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(40, 80, 20, 0.2);
+            border-color: #C6E2B8;
+            background: #FFFFFF;
+        }
+
+        .term-eng {
+            font-size: clamp(1.2rem, 5vw, 1.55rem);
+            font-weight: 620;
+            color: #1D5827;
+            letter-spacing: -0.3px;
+            border-left: 5px solid #6DAF5C;
+            padding-left: 0.9rem;
+            margin-bottom: 0.9rem;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .term-uz {
+            font-size: 0.92rem;
+            color: #3F6A36;
+            margin-top: 0.4rem;
+            line-height: 1.5;
+            background: #F9FFF5;
+            padding: 0.8rem 1rem;
+            border-radius: 22px;
+            font-weight: 420;
+            border: 1px solid #E9F3E1;
+            transition: background 0.2s;
+        }
+
+        .term-uz::before {
+            content: "🌿 ";
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        .term-card:hover .term-uz {
+            background: #FDFFF9;
+            border-color: #D6EACB;
+        }
+
+        /* no results */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: rgba(235, 245, 220, 0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 56px;
+            color: #2C682C;
+            font-weight: 470;
+            font-size: 1.1rem;
+            border: 1px solid #C8E0B8;
+        }
+
+        /* footer */
+        .footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.78rem;
+            color: #618B55;
+            border-top: 1px solid #D0E5C6;
+            padding-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+
+        .footer span {
+            opacity: 0.75;
+        }
+
+        /* Scrollbar yashil */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #DFEED8;
+            border-radius: 12px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7FB06C;
+            border-radius: 12px;
+        }
+
+        /* ========= RESPONSIVE (mukammal moslashuv) ========= */
+        @media (max-width: 780px) {
+            .container {
+                padding: 1rem 1rem 2rem;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 40px;
+                background: rgba(255, 255, 248, 0.96);
+                padding: 1rem 1.2rem;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .counter-info {
+                text-align: center;
+                white-space: normal;
+                font-size: 0.8rem;
+            }
+            .term-card {
+                padding: 1.1rem 1.2rem;
+            }
+            .hero {
+                margin-bottom: 1.8rem;
+            }
+            .glossary-grid {
+                gap: 1.2rem;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+            .glossary-grid {
+                grid-template-columns: 1fr;
+            }
+            .term-eng {
+                font-size: 1.35rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .leaf-icon {
+                font-size: 2.4rem;
+            }
+            .footer {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+        }
+
+        /* yengil animatsiya kartalar paydo bo'lishi */
+        .term-card {
+            animation: cardFade 0.3s ease-out;
+        }
+
+        @keyframes cardFade {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="leaf-icon">🌱🍃🌾</div>
+        <h1>yashil terminlar</h1>
+        <p>Ekologiya, barqaror rivojlanish va yashil iqtisodiyot lug‘ati</p>
+    </div>
+
+    <div class="controls">
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Termin izlash... (ingliz yoki o‘zbekcha)" autocomplete="off">
+        </div>
+        <div class="counter-info" id="counterDisplay">🌱 barcha terminlar</div>
+    </div>
+
+    <div id="glossaryGrid" class="glossary-grid">
+        <div class="no-results">⏳ Yuklanmoqda...</div>
+    </div>
+    <div class="footer">
+        <span>🌍 tabiat bilan uyg'unlik</span>
+        <span>🍃 minimal & eco-style</span>
+        <span>📗 50+ ekologik termin</span>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // BARCHA TERMINLAR (to'liq ro'yxat, siz bergan jadval asosida)
+    // --------------------------------------------------------------
+    const termsData = [
+        { eng: "Green Economy", uz: "Atrof-muhitga zarar keltirmasdan iqtisodiy o‘sishni ta’minlaydigan iqtisodiy model." },
+        { eng: "Sustainable Development", uz: "Hozirgi ehtiyojlarni qondirib, kelajak avlodlarning ehtiyojlariga zarar bermaslik tamoyili." },
+        { eng: "Circular Economy", uz: "Mahsulotlar va resurslarni qayta ishlash hamda qayta ishlatishga asoslangan iqtisodiyot." },
+        { eng: "Low-carbon Economy", uz: "Uglerod chiqindilari kam bo‘lgan iqtisodiyot." },
+        { eng: "Decarbonization", uz: "Uglerod chiqarishni bosqichma-bosqich kamaytirish jarayoni." },
+        { eng: "Carbon Neutrality", uz: "Ishlab chiqariladigan CO₂ miqdorini kamaytirish yoki qoplash orqali nol darajasiga keltirish." },
+        { eng: "Net Zero Emissions", uz: "Umumiy issiqxona gazlarini chiqarish nolga teng bo‘lishi." },
+        { eng: "Renewable Energy", uz: "Qayta tiklanuvchi energiya manbalari (quyosh, shamol, suv…)." },
+        { eng: "Energy Transition", uz: "An’anaviy yoqilg‘idan toza energiya manbalariga o‘tish." },
+        { eng: "Green Growth", uz: "Atrof-muhitga zarar yetkazmagan holda iqtisodiy o‘sish." },
+        { eng: "Ecosystem Services", uz: "Tabiat tizimlari inson uchun taqdim etadigan xizmatlar (suv, havoni tozalash)." },
+        { eng: "Natural Capital", uz: "Tabiiy resurslar (suv, yer, havo) jamg‘armasi." },
+        { eng: "Biodiversity Conservation", uz: "Biologik xilma-xillikni saqlab qolish." },
+        { eng: "Sustainable Agriculture", uz: "Atrof-muhitga zarar yetkazmaydigan qishloq xo‘jaligi." },
+        { eng: "Organic Farming", uz: "Kimyoviy o‘g‘itlarsiz va pestitsidsiz qishloq xo‘jaligi yuritish." },
+        { eng: "Climate Resilience", uz: "Iqlim o‘zgarishiga moslashish va qarshi turish qobiliyati." },
+        { eng: "Carbon Footprint", uz: "Inson faoliyatining CO₂ chiqarishga qo‘shgan hissasi." },
+        { eng: "Water Footprint", uz: "Inson faoliyatining suv sarfiga ta’siri." },
+        { eng: "Sustainable Forestry", uz: "O‘rmon resurslarini tiklab turish asosida boshqarish." },
+        { eng: "Blue Economy", uz: "Dengiz va suv resurslaridan barqaror foydalanish iqtisodiyoti." },
+        { eng: "Solar Energy", uz: "Quyosh nuri orqali energiya olish." },
+        { eng: "Wind Power", uz: "Shamol kuchidan elektr energiya ishlab chiqarish." },
+        { eng: "Hydropower", uz: "Suv oqimi yordamida energiya olish." },
+        { eng: "Geothermal Energy", uz: "Yer osti issiqligidan foydalanib energiya ishlab chiqarish." },
+        { eng: "Bioenergy", uz: "Organik chiqindilardan energiya olish." },
+        { eng: "Energy Efficiency", uz: "Energiyani tejab ishlatish va samaradorlikni oshirish." },
+        { eng: "Smart Grids", uz: "Elektr energiya tarmoqlarining zamonaviy aqlli boshqaruvi." },
+        { eng: "Green Technologies", uz: "Atrof-muhitga zarar bermaydigan texnologiyalar." },
+        { eng: "Electrification", uz: "Transport va boshqa sohalarni elektrga o‘tkazish jarayoni." },
+        { eng: "Clean Technology (Cleantech)", uz: "Atrof-muhitni asrashga qaratilgan texnologiyalar majmuasi." },
+        { eng: "Green Finance", uz: "Ekologik loyihalarni moliyalashtirish tizimi." },
+        { eng: "Green Bonds", uz: "Atrof-muhitni himoya qiluvchi loyihalarni moliyalashtirish uchun chiqarilgan obligatsiyalar." },
+        { eng: "ESG (Environmental, Social, Governance)", uz: "Kompaniyaning ekologik, ijtimoiy va boshqaruv masalalariga e’tibori." },
+        { eng: "Sustainable Investment", uz: "Barqaror rivojlanishni qo‘llab-quvvatlovchi investitsiyalar." },
+        { eng: "Carbon Pricing", uz: "CO₂ chiqindilariga narx belgilash tizimi." },
+        { eng: "Cap-and-Trade", uz: "Ifloslantirish huquqlarini cheklash va savdo qilish tizimi." },
+        { eng: "Climate Policy", uz: "Iqlim o‘zgarishini kamaytirish uchun davlat siyosati." },
+        { eng: "Environmental Taxation", uz: "Atrof-muhitni ifloslantiruvchi faoliyatga soliq solish." },
+        { eng: "Subsidy Reform (Fossil Fuel Subsidies)", uz: "Zararli yoqilg‘i subsidiyalarini bekor qilish yoki kamaytirish." },
+        { eng: "Just Transition", uz: "Yashil iqtisodiyotga o‘tishda ishchilar va jamoalarning manfaatlarini himoya qilish." },
+        { eng: "Green Infrastructure", uz: "Ekologik jihatdan barqaror infratuzilma (yashil yo‘llar, bog‘lar)." },
+        { eng: "Sustainable Transport", uz: "Ekologik jihatdan toza transport turlari." },
+        { eng: "Public Transit Electrification", uz: "Jamoat transportini elektr energiyaga o‘tkazish." },
+        { eng: "Green Buildings", uz: "Energiya tejamkor va ekologik me’yorlarga mos binolar." },
+        { eng: "Energy-efficient Appliances", uz: "Kam energiya sarflaydigan maishiy texnika." },
+        { eng: "Waste Reduction", uz: "Chiqindilarni kamaytirish siyosati." },
+        { eng: "Zero Waste", uz: "Chiqindisiz ishlab chiqarish va iste’mol modeli." },
+        { eng: "Eco-innovation", uz: "Atrof-muhitga ijobiy ta’sir ko‘rsatadigan innovatsiyalar." },
+        { eng: "Corporate Social Responsibility (CSR)", uz: "Kompaniyalar tomonidan ijtimoiy va ekologik mas’uliyatni bajarish." },
+        { eng: "Life Cycle Assessment (LCA)", uz: "Mahsulotning butun hayot davri davomida ekologik ta’sirini baholash usuli." }
+    ];
+
+    const gridContainer = document.getElementById('glossaryGrid');
+    const searchInput = document.getElementById('searchInput');
+    const counterDisplay = document.getElementById('counterDisplay');
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderCards(termsArray) {
+        if (!termsArray.length) {
+            gridContainer.innerHTML = `<div class="no-results">🍃 Hech qanday termin topilmadi.<br>🔎 Boshqa so‘z bilan izlang yoki barcha terminlarni ko‘ring.</div>`;
+            return;
+        }
+        let cardsHTML = '';
+        for (let term of termsArray) {
+            const engText = escapeHtml(term.eng);
+            const uzText = escapeHtml(term.uz);
+            cardsHTML += `
+                <div class="term-card">
+                    <div class="term-eng">${engText}</div>
+                    <div class="term-uz">${uzText}</div>
+                </div>
+            `;
+        }
+        gridContainer.innerHTML = cardsHTML;
+    }
+
+    function filterTerms() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (query === "") {
+            renderCards(termsData);
+            updateCounter(termsData.length, termsData.length);
+            return;
+        }
+        const filtered = termsData.filter(term => 
+            term.eng.toLowerCase().includes(query) || 
+            term.uz.toLowerCase().includes(query)
+        );
+        renderCards(filtered);
+        updateCounter(filtered.length, termsData.length);
+    }
+
+    function updateCounter(shown, total) {
+        if (shown === total) {
+            counterDisplay.innerHTML = `🌱 ${total} ta termin · barchasi ko‘rinmoqda`;
+        } else {
+            counterDisplay.innerHTML = `🍃 ${shown} / ${total} ta termin · filtr`;
+        }
+    }
+
+    let debounceTimer;
+    function handleSearchInput() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => filterTerms(), 200);
+    }
+
+    function init() {
+        renderCards(termsData);
+        updateCounter(termsData.length, termsData.length);
+        searchInput.addEventListener('input', handleSearchInput);
+    }
+
+    init();
+</script>
+</body>
+</html>
